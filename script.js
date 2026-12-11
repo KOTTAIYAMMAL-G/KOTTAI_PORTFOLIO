@@ -260,3 +260,29 @@ document.addEventListener("keydown", function(event) {
 
 
 console.log("Kottaiyammal Portfolio Loaded Successfully!");
+
+/* 8. COSMIC INTRO - EVERY PAGE OPEN */
+
+const cosmicIntro = document.getElementById("cosmicIntro");
+const introSkip = document.getElementById("introSkip");
+
+if (cosmicIntro) {
+
+    document.body.style.overflow = "hidden";
+
+    function closeCosmicIntro() {
+        if (cosmicIntro.classList.contains("intro-hidden")) return;
+
+        cosmicIntro.classList.add("intro-hidden");
+        document.body.style.overflow = "";
+    }
+
+    const introTimer = setTimeout(closeCosmicIntro, 3800);
+
+    if (introSkip) {
+        introSkip.addEventListener("click", () => {
+            clearTimeout(introTimer);
+            closeCosmicIntro();
+        });
+    }
+}
