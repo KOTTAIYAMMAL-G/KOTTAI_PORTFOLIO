@@ -22,6 +22,103 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
+
+<!-- Mobile Header -->
+<header class="mobile-header">
+
+    <button class="menu-btn" id="openMenu"
+        aria-label="Open Menu">
+        ☰
+    </button>
+
+    <div class="mobile-brand">
+        KOTTAIYAMMAL G
+    </div>
+
+    <a href="assets/Kottaiyammal_Resume.pdf"
+       class="resume-btn" download>
+        ↓ Resume
+    </a>
+
+</header>
+
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- Sidebar -->
+<aside class="mobile-sidebar" id="sidebar">
+
+    <div class="sidebar-profile">
+        <div class="profile-logo">KG</div>
+        <div>
+            <h2>KOTTAIYAMMAL G</h2>
+            <p>PERSONAL PORTFOLIO</p>
+        </div>
+    </div>
+
+    <p class="menu-heading">WORKSPACE</p>
+
+    
+
+<nav class="sidebar-menu">
+
+    <a href="#home" class="menu-item active">
+        <span>▦</span> Dashboard
+    </a>
+
+    <a href="#about" class="menu-item">
+        <span>♙</span> About Me
+    </a>
+
+    <a href="#education" class="menu-item">
+        <span>♧</span> Education
+    </a>
+
+    <a href="#skills" class="menu-item">
+        <span>〈/〉</span> Skills
+    </a>
+
+    <a href="#internship" class="menu-item">
+        <span>♧</span> Internship
+    </a>
+
+    <a href="#projects" class="menu-item">
+        <span>▱</span> Project
+    </a>
+
+    <a href="#certificates" class="menu-item">
+        <span>♙</span> Certificate
+    </a>
+
+    <a href="#achievements" class="menu-item">
+        <span>✦</span> Achievement
+    </a>
+
+    <a href="#contact" class="menu-item">
+        <span>✉</span> Contact Me
+    </a>
+
+</nav>
+
+
+
+    <div class="sidebar-bottom">
+        <p>⌖ Rajapalayam, Tamil Nadu</p>
+
+        <div class="social-links">
+            <a href="mailto:kottaiyammal39@gmail.com">✉</a>
+
+            <a href="https://www.linkedin.com/in/kottaiyammal-g-394a873a3/"
+               target="_blank">in</a>
+
+            <a href="https://github.com/KOTTAIYAMMAL-G"
+               target="_blank">⌘</a>
+        </div>
+    </div>
+
+</aside>
+
 <body>
 
 <!-- COSMIC INTRO SCREEN -->
@@ -88,7 +185,94 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     Let's Talk <span>↗</span>
 </a>
         </nav>
+        <!-- MOBILE DASHBOARD BUTTON -->
+<button
+    class="mobile-dashboard-toggle"
+    id="mobileDashboardToggle"
+    aria-label="Open navigation dashboard"
+    aria-expanded="false"
+    aria-controls="mobileDashboard"
+>
+    <span class="dashboard-menu-icon">☰</span>
+</button>
     </header>
+    <!-- MOBILE DASHBOARD POPUP -->
+<div class="mobile-dashboard" id="mobileDashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <p class="dashboard-eyebrow">COSMIC AURORA</p>
+            <h2>Explore <span>Portfolio</span></h2>
+        </div>
+
+        <button
+            class="dashboard-close"
+            id="dashboardClose"
+            aria-label="Close dashboard"
+        >
+            &times;
+        </button>
+    </div>
+
+    <p class="dashboard-subtitle">
+        Choose a section to explore
+    </p>
+
+    <div class="dashboard-grid">
+
+        <a href="#home" class="dashboard-item">
+            <span class="dashboard-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="#about" class="dashboard-item">
+            <span class="dashboard-icon">✧</span>
+            <span>About</span>
+        </a>
+
+        <a href="#education" class="dashboard-item">
+            <span class="dashboard-icon">🎓</span>
+            <span>Education</span>
+        </a>
+
+        <a href="#skills" class="dashboard-item">
+            <span class="dashboard-icon">⚡</span>
+            <span>Skills</span>
+        </a>
+
+        <a href="#internship" class="dashboard-item">
+            <span class="dashboard-icon">💼</span>
+            <span>Internship</span>
+        </a>
+
+        <a href="#projects" class="dashboard-item">
+            <span class="dashboard-icon">🚀</span>
+            <span>Projects</span>
+        </a>
+
+        <a href="#certificates" class="dashboard-item">
+            <span class="dashboard-icon">🏅</span>
+            <span>Certificates</span>
+        </a>
+
+        <a href="#achievements" class="dashboard-item">
+            <span class="dashboard-icon">🏆</span>
+            <span>Achievements</span>
+        </a>
+
+        <a href="#contact" class="dashboard-item">
+            <span class="dashboard-icon">✉</span>
+            <span>Contact</span>
+        </a>
+
+    </div>
+
+    <div class="dashboard-footer">
+        <span class="dashboard-footer-dot"></span>
+        <span>Welcome to my digital universe</span>
+    </div>
+
+</div>
 
 
     
