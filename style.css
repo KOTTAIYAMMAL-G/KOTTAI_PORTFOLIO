@@ -8154,3 +8154,121 @@ body > section {
         display: none !important;
     }
 }
+
+/* MOBILE HEADER ALIGNMENT FIX */
+@media (max-width: 700px) {
+
+    .mobile-header {
+        display: flex !important;
+        width: 100% !important;
+        height: 68px !important;
+        padding: 8px 14px !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        overflow: hidden !important;
+    }
+
+    .mobile-header .menu-btn {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .mobile-header .mobile-brand {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        text-align: center !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    .mobile-header .resume-btn {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        height: auto !important;
+        padding: 9px 10px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #d8b4fe !important;
+        font-size: 10px !important;
+        white-space: nowrap !important;
+        line-height: 1.2 !important;
+        overflow: visible !important;
+    }
+}
+
+/* FINAL FIX - HIDE DESKTOP NAVBAR ON MOBILE */
+@media screen and (max-width: 700px) {
+
+    /* Remove unwanted desktop navbar and empty box */
+    body > .header,
+    .header {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* Show only mobile header */
+    .mobile-header {
+        display: flex !important;
+        position: sticky !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 65px !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 8px 12px !important;
+        gap: 8px !important;
+        z-index: 9999 !important;
+        overflow: hidden !important;
+    }
+
+    .mobile-header .menu-btn {
+        flex: 0 0 42px !important;
+    }
+
+    .mobile-header .mobile-brand {
+        flex: 1 !important;
+        text-align: center !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    .mobile-header .resume-btn {
+        display: inline-flex !important;
+        flex-shrink: 0 !important;
+        width: auto !important;
+        height: auto !important;
+    }
+}
+.header-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid #A66CFF;
+    border-radius: 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(166,108,255,0.22),
+        rgba(117,230,218,0.10)
+    );
+    color: #D8B4FE;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.header-contact-btn:hover {
+    box-shadow: 0 0 18px rgba(166,108,255,0.4);
+    transform: translateY(-2px);
+}
