@@ -100,9 +100,13 @@ if ("IntersectionObserver" in window) {
 
 /* 3. ACTIVE NAVBAR HIGHLIGHTING */
 
-const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-links a");
+const navbar = document.querySelector(".header");
 
+const sections = document.querySelectorAll("section[id]");
+
+const navLinks = document.querySelectorAll(
+    ".nav-links a, .menu-item"
+);
 function updateActiveNav() {
 
     let currentSection = "";
@@ -138,40 +142,73 @@ window.addEventListener("load", updateActiveNav);
 
 
 
-/* 4. MOBILE NAVIGATION */
+/* =========================================
+   MOBILE DASHBOARD NAVIGATION
+========================================= */
 
-const navbar = document.querySelector(".navbar");
-const navMenu = document.querySelector(".nav-links");
+const dashboardToggle = document.getElementById(
+    "mobileDashboardToggle"
+);
 
-if (navbar && navMenu) {
+const mobileDashboard = document.getElementById(
+    "mobileDashboard"
+);
 
-    let menuButton = navbar.querySelector(".menu-toggle");
+const dashboardClose = document.getElementById(
+    "dashboardClose"
+);
 
-    if (!menuButton) {
-        menuButton = document.createElement("button");
-        menuButton.className = "menu-toggle";
-        menuButton.type = "button";
-        menuButton.innerHTML = "☰";
-        menuButton.setAttribute("aria-label", "Toggle navigation");
-        menuButton.setAttribute("aria-expanded", "false");
+function openMobileDashboard() {
+    if (!mobileDashboard || !dashboardToggle) return;
 
-        navbar.appendChild(menuButton);
-    }
+    mobileDashboard.classList.add("active");
+    dashboardToggle.setAttribute("aria-expanded", "true");
 
-    menuButton.addEventListener("click", () => {
-        const isOpen = navMenu.classList.toggle("show-menu");
+    document.body.style.overflow = "hidden";
+}
 
-        menuButton.innerHTML = isOpen ? "✕" : "☰";
-        menuButton.setAttribute("aria-expanded", String(isOpen));
+function closeMobileDashboard() {
+    if (!mobileDashboard || !dashboardToggle) return;
+
+    mobileDashboard.classList.remove("active");
+    dashboardToggle.setAttribute("aria-expanded", "false");
+
+    document.body.style.overflow = "";
+}
+
+if (dashboardToggle && mobileDashboard && dashboardClose) {
+
+    dashboardToggle.addEventListener("click", () => {
+        const isOpen = mobileDashboard.classList.contains("active");
+
+        if (isOpen) {
+            closeMobileDashboard();
+        } else {
+            openMobileDashboard();
+        }
     });
 
-    navMenu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navMenu.classList.remove("show-menu");
-            menuButton.innerHTML = "☰";
-            menuButton.setAttribute("aria-expanded", "false");
+    dashboardClose.addEventListener(
+        "click",
+        closeMobileDashboard
+    );
+
+    // Close popup after selecting a section
+    mobileDashboard
+        .querySelectorAll(".dashboard-item")
+        .forEach((item) => {
+            item.addEventListener("click", () => {
+                closeMobileDashboard();
+            });
         });
+
+    // Close popup using Escape key
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeMobileDashboard();
+        }
     });
+
 }
 
 
@@ -286,3 +323,34 @@ if (cosmicIntro) {
         });
     }
 }
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const openMenu = document.getElementById("openMenu");
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+}
+
+openMenu.addEventListener("click", openSidebar);
+
+overlay.addEventListener("click", closeSidebar);
+
+// Close after clicking a menu link
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", function() {
+
+        document.querySelectorAll(".menu-item")
+            .forEach(link => link.classList.remove("active"));
+
+        this.classList.add("active");
+
+        closeSidebar();
+    });
+});
