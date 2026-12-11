@@ -354,3 +354,35 @@ document.querySelectorAll(".menu-item").forEach(item => {
         closeSidebar();
     });
 });
+
+/* SCROLL REVEAL EFFECT */
+document.addEventListener("DOMContentLoaded", () => {
+
+    const elements = document.querySelectorAll(`
+        section:not(.home) h2,
+        section:not(.home) h3,
+        section:not(.home) p,
+        section:not(.home) article,
+        section:not(.home) [class*="card"]
+    `);
+
+    elements.forEach(element => {
+        element.classList.add("scroll-reveal");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
