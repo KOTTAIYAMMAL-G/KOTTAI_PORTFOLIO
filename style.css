@@ -5574,3 +5574,249 @@ a:hover {
         text-align: center !important;
     }
 }
+
+/* =====================================
+   COSMIC DIGITAL UNIVERSE INTRO
+===================================== */
+
+.cosmic-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 45%,
+        #30213F 0%,
+        #20182B 40%,
+        #15111E 100%);
+
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.cosmic-intro.intro-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* INTRO CONTENT */
+
+.intro-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 20px;
+    animation: introContentReveal 1s ease both;
+}
+
+/* KG LOGO */
+
+.intro-orbit {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 35px;
+    border: 2px solid rgba(166,108,255,.7);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow:
+        0 0 20px rgba(166,108,255,.4),
+        inset 0 0 25px rgba(117,230,218,.15);
+
+    animation: introOrbitPulse 2s ease-in-out infinite;
+}
+
+.intro-logo {
+    color: #F8F2FF;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    text-shadow: 0 0 25px #A66CFF;
+}
+
+.intro-logo span {
+    color: #75E6DA;
+}
+
+/* TEXT */
+
+.intro-small-text {
+    color: #75E6DA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.intro-title {
+    color: #F8F2FF;
+    font-size: clamp(25px, 6vw, 45px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.intro-title span {
+    display: block;
+    color: #A66CFF;
+    text-shadow: 0 0 20px rgba(166,108,255,.5);
+}
+
+.intro-subtitle {
+    color: #B9A9CC;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* LOADING BAR */
+
+.intro-loader {
+    width: 190px;
+    height: 3px;
+    margin: 30px auto 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.12);
+    overflow: hidden;
+}
+
+.intro-loader-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #A66CFF, #75E6DA);
+    box-shadow: 0 0 12px #A66CFF;
+    animation: introLoading 3.2s ease forwards;
+}
+
+.intro-loading-text {
+    color: #B9A9CC;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* PARTICLES */
+
+.intro-particles span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #75E6DA;
+    box-shadow: 0 0 15px #75E6DA;
+    animation: introParticle 4s ease-in-out infinite;
+}
+
+.intro-particles span:nth-child(1) {
+    top: 20%;
+    left: 20%;
+}
+
+.intro-particles span:nth-child(2) {
+    top: 30%;
+    right: 18%;
+    animation-delay: .5s;
+}
+
+.intro-particles span:nth-child(3) {
+    bottom: 25%;
+    left: 15%;
+    animation-delay: 1s;
+}
+
+.intro-particles span:nth-child(4) {
+    bottom: 20%;
+    right: 22%;
+    animation-delay: 1.5s;
+}
+
+.intro-particles span:nth-child(5) {
+    top: 15%;
+    right: 45%;
+    animation-delay: 2s;
+}
+
+.intro-particles span:nth-child(6) {
+    bottom: 15%;
+    left: 48%;
+    animation-delay: 2.5s;
+}
+
+/* SKIP BUTTON */
+
+.intro-skip {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    padding: 10px 17px;
+    border: 1px solid rgba(166,108,255,.5);
+    border-radius: 25px;
+    background: rgba(48,33,63,.7);
+    color: #F8F2FF;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes introContentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes introOrbitPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(166,108,255,.4);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 40px rgba(117,230,218,.5);
+    }
+}
+
+@keyframes introLoading {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes introParticle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .3;
+    }
+    50% {
+        transform: translateY(-30px);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-orbit {
+        width: 120px;
+        height: 120px;
+    }
+
+    .intro-logo {
+        font-size: 40px;
+    }
+
+    .intro-skip {
+        right: 15px;
+        bottom: 18px;
+    }
+}
+
